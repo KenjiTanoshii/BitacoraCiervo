@@ -45,12 +45,7 @@
     .constellation-button:hover,.constellation-button:focus-visible { background: #745a35; color: var(--parchment); }
     .constellation-button:focus-visible { outline: 2px solid #927740; outline-offset: 3px; }
 
-    .constellation-wrap {
-      position: absolute; z-index: 1; inset: 0; pointer-events: none;
-      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-      grid-template-rows: repeat(2,minmax(250px,1fr)); align-content: space-around;
-      justify-items: center; align-items: center; row-gap: clamp(34px,7vh,90px); padding: 24px 12px;
-    }
+    .constellation-wrap { position: absolute; z-index: 1; inset: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: repeat(2,minmax(250px,1fr)); align-content: space-around; justify-items: center; align-items: center; row-gap: clamp(34px,7vh,90px); padding: 24px 12px; }
     .constellation-svg { position: relative; display: block; width: clamp(150px,17vw,285px); height: auto; aspect-ratio: 1; opacity: .72; overflow: visible; }
     .side-left-top { grid-column: 1; grid-row: 1; }
     .side-right-top { grid-column: 2; grid-row: 1; }
@@ -66,31 +61,21 @@
     .deer-star { fill: #f0d384; filter: drop-shadow(0 0 7px rgba(240,211,132,.9)); }
     .deer-star.evie { fill: #fff4c7; filter: drop-shadow(0 0 10px rgba(255,244,199,.95)); }
     .evie-label { fill: #f1e6c9; font: 10px var(--serif); letter-spacing: .08em; }
-
     .corner-compass { position: absolute; z-index: 4; right: 36px; bottom: 28px; width: 82px; height: 82px; opacity: .64; }
     .compass-svg circle,.compass-svg path { fill: none; stroke: var(--gold); stroke-width: 1; }
     .compass-svg text { fill: var(--gold); font: 10px Georgia,serif; }
+
     .page.constellation-mode { position: fixed; inset: 0; min-height: 100vh; padding: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 48%,rgba(53,73,128,.58),transparent 55%),var(--night); }
     .constellation-mode .masthead,.constellation-mode .sheet,.constellation-mode .corner-compass { display: none; }
     .constellation-mode .constellation-wrap { position: fixed; z-index: 10; inset: 0; display: block; pointer-events: auto; cursor: pointer; padding: 0; }
     .constellation-mode .constellation-svg { display: none; }
     .constellation-mode .constellation-svg.deer-main { display: block; position: absolute; left: 50%; top: 50%; width: min(82vmin,700px); height: min(82vmin,700px); opacity: 1; transform: translate(-50%,-50%); }
 
-    @media (max-width: 1100px) {
-      .constellation-svg { width: clamp(135px,15vw,200px); opacity: .54; }
-      .sheet { width: min(720px,calc(100vw - 54px)); }
-    }
+    @media (max-width: 1100px) { .constellation-svg { width: clamp(135px,15vw,200px); opacity: .54; } .sheet { width: min(720px,calc(100vw - 54px)); } }
     @media (max-width: 850px) {
       .constellation-wrap:not(.constellation-mode .constellation-wrap) { display: none; }
-      .page { padding: 86px 14px 34px; }
-      .masthead { top: 17px; left: 18px; }
-      .masthead h1 { font-size: 18px; }
-      .masthead p { font-size: 11px; }
-      .sheet { width: calc(100vw - 28px); min-height: calc(100vh - 120px); padding: 38px 30px 36px; }
-      .sheet::after { display: none; }
-      .entry-title { font-size: 29px; }
-      .entry-section p { font-size: 14px; }
-      .corner-compass { display: none; }
+      .page { padding: 86px 14px 34px; } .masthead { top: 17px; left: 18px; } .masthead h1 { font-size: 18px; } .masthead p { font-size: 11px; }
+      .sheet { width: calc(100vw - 28px); min-height: calc(100vh - 120px); padding: 38px 30px 36px; } .sheet::after { display: none; } .entry-title { font-size: 29px; } .entry-section p { font-size: 14px; } .corner-compass { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
@@ -100,22 +85,10 @@
     <header class="masthead"><h1>ATLAS DE RIGEL</h1><p>Diario de campo · Registro de civilizaciones</p></header>
 
     <div class="constellation-wrap" id="constellationView" aria-hidden="true">
-      <svg class="constellation-svg side-left-top" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M45 145L94 97L145 155L198 91L251 137"/>
-        <circle class="decorative-star" cx="45" cy="145" r="5"/><circle class="decorative-star" cx="94" cy="97" r="4"/><circle class="decorative-star" cx="145" cy="155" r="5"/><circle class="decorative-star" cx="198" cy="91" r="4"/><circle class="decorative-star" cx="251" cy="137" r="5"/><circle class="fine-star" cx="71" cy="223" r="2"/><circle class="fine-star" cx="232" cy="226" r="2"/>
-      </svg>
-      <svg class="constellation-svg side-right-top" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M150 55L203 126L181 205L108 206L92 128Z M92 128L150 55"/>
-        <circle class="decorative-star" cx="150" cy="55" r="7"/><circle class="decorative-star" cx="203" cy="126" r="4"/><circle class="decorative-star" cx="181" cy="205" r="4"/><circle class="decorative-star" cx="108" cy="206" r="4"/><circle class="decorative-star" cx="92" cy="128" r="4"/><circle class="fine-star" cx="240" cy="75" r="2"/><circle class="fine-star" cx="62" cy="236" r="2"/>
-      </svg>
-      <svg class="constellation-svg side-left-lower" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M150 48L145 116L148 189L151 254 M145 116L78 91L32 75 M148 189L217 157L263 137"/>
-        <circle class="decorative-star" cx="150" cy="48" r="5"/><circle class="decorative-star" cx="145" cy="116" r="5"/><circle class="decorative-star" cx="148" cy="189" r="5"/><circle class="decorative-star" cx="151" cy="254" r="5"/><circle class="decorative-star" cx="78" cy="91" r="4"/><circle class="decorative-star" cx="32" cy="75" r="4"/><circle class="decorative-star" cx="217" cy="157" r="4"/><circle class="decorative-star" cx="263" cy="137" r="4"/>
-      </svg>
-      <svg class="constellation-svg side-right-lower" viewBox="0 0 300 300" aria-hidden="true">
-        <circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M53 119L99 91L143 111L137 163L91 184L53 119 M143 111L190 87L233 105L255 151"/>
-        <circle class="decorative-star" cx="53" cy="119" r="4"/><circle class="decorative-star" cx="99" cy="91" r="4"/><circle class="decorative-star" cx="143" cy="111" r="5"/><circle class="decorative-star" cx="137" cy="163" r="4"/><circle class="decorative-star" cx="91" cy="184" r="4"/><circle class="decorative-star" cx="190" cy="87" r="5"/><circle class="decorative-star" cx="233" cy="105" r="4"/><circle class="decorative-star" cx="255" cy="151" r="4"/>
-      </svg>
+      <svg class="constellation-svg side-left-top" viewBox="0 0 300 300" aria-hidden="true"><circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M45 145L94 97L145 155L198 91L251 137"/><circle class="decorative-star" cx="45" cy="145" r="5"/><circle class="decorative-star" cx="94" cy="97" r="4"/><circle class="decorative-star" cx="145" cy="155" r="5"/><circle class="decorative-star" cx="198" cy="91" r="4"/><circle class="decorative-star" cx="251" cy="137" r="5"/><circle class="fine-star" cx="71" cy="223" r="2"/><circle class="fine-star" cx="232" cy="226" r="2"/></svg>
+      <svg class="constellation-svg side-right-top" viewBox="0 0 300 300" aria-hidden="true"><circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M150 55L203 126L181 205L108 206L92 128Z M92 128L150 55"/><circle class="decorative-star" cx="150" cy="55" r="7"/><circle class="decorative-star" cx="203" cy="126" r="4"/><circle class="decorative-star" cx="181" cy="205" r="4"/><circle class="decorative-star" cx="108" cy="206" r="4"/><circle class="decorative-star" cx="92" cy="128" r="4"/><circle class="fine-star" cx="240" cy="75" r="2"/><circle class="fine-star" cx="62" cy="236" r="2"/></svg>
+      <svg class="constellation-svg side-left-lower" viewBox="0 0 300 300" aria-hidden="true"><circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M150 48L145 116L148 189L151 254 M145 116L78 91L32 75 M148 189L217 157L263 137"/><circle class="decorative-star" cx="150" cy="48" r="5"/><circle class="decorative-star" cx="145" cy="116" r="5"/><circle class="decorative-star" cx="148" cy="189" r="5"/><circle class="decorative-star" cx="151" cy="254" r="5"/><circle class="decorative-star" cx="78" cy="91" r="4"/><circle class="decorative-star" cx="32" cy="75" r="4"/><circle class="decorative-star" cx="217" cy="157" r="4"/><circle class="decorative-star" cx="263" cy="137" r="4"/></svg>
+      <svg class="constellation-svg side-right-lower" viewBox="0 0 300 300" aria-hidden="true"><circle class="decorative-ring" cx="150" cy="150" r="120"/><path class="decorative-line" d="M53 119L99 91L143 111L137 163L91 184L53 119 M143 111L190 87L233 105L255 151"/><circle class="decorative-star" cx="53" cy="119" r="4"/><circle class="decorative-star" cx="99" cy="91" r="4"/><circle class="decorative-star" cx="143" cy="111" r="5"/><circle class="decorative-star" cx="137" cy="163" r="4"/><circle class="decorative-star" cx="91" cy="184" r="4"/><circle class="decorative-star" cx="190" cy="87" r="5"/><circle class="decorative-star" cx="233" cy="105" r="4"/><circle class="decorative-star" cx="255" cy="151" r="4"/></svg>
 
       <svg class="constellation-svg deer-main" viewBox="0 0 400 400" role="img" aria-label="Representación esquemática del Ciervo Celeste; la estrella Evie está señalada en una asta">
         <circle class="decorative-ring" cx="200" cy="200" r="168"/>
@@ -126,13 +99,16 @@
     </div>
 
     <article class="sheet"><div class="sheet-inner">
-      <div class="entry-kicker" id="entryKicker"></div><h1 class="entry-title" id="entryTitle"></h1><p class="entry-subtitle" id="entrySubtitle"></p><div class="entry-meta" id="entryMeta"></div>
-      <section class="entry-section"><h2>Introducción</h2><p id="entryIntroduction"></p></section>
-      <section class="entry-section"><h2>Mitología y simbolismo</h2><p id="entrySymbolism"></p></section>
-      <section class="entry-section"><h2>Relación con la naturaleza</h2><p id="entryNature"></p></section>
-      <section class="entry-section"><h2>Investigación cultural</h2><p id="entryCulture"></p></section>
-      <section class="entry-section"><h2>Fauna y aprendizaje animal</h2><p id="entryParallels"></p></section>
-      <section class="entry-section"><h2>Observaciones personales</h2><p id="entryObservations"></p></section>
+      <div class="entry-kicker" id="entryKicker">Entrada de campo · Constelación del Ciervo Celeste</div>
+      <h1 class="entry-title" id="entryTitle">El Ciervo Celeste</h1>
+      <p class="entry-subtitle" id="entrySubtitle">Notas sobre el mink Kaoru, sus astas y la estrella Evie</p>
+      <div class="entry-meta" id="entryMeta"><span class="meta-tag">Capítulo II</span><span class="meta-tag">Constelación del Ciervo</span><span class="meta-tag">Entrada de campo</span></div>
+      <section class="entry-section"><h2>Introducción</h2><p id="entryIntroduction">En Little Garden, bajo un cielo estrellado y tan antiguo como la vegetación que me rodeaba, vi una figura de estrellas que parecía tener astas, lomo y patas. No era solo un dibujo: me recordó al cuento infantil que leí en mi niñez sobre el mink ciervo Kaoru. La estrella que más brillaba parecía esperarme. Desde esta constelación la llamaré Evie, por una compañera de mi banda a quien le encantan las sorpresas inesperadas.</p></section>
+      <section class="entry-section"><h2>Mitología y simbolismo</h2><p id="entrySymbolism">Cuentan que Kaoru era un mink ciervo de gran corazón, aunque su primer impulso siempre fuera bajar la cabeza y embestir. Cuando un Rey Marino amenazó con hundir el refugio que protegía a su gente, Kaoru se interpuso. Comprendió que no bastaba con golpear con fuerza: afirmó las patas, protegió el cuello y usó el ángulo de sus astas para desviar el ataque colosal. Los múltiples embates terminaron derrotándolo, pero el Dios del Cielo decidió premiar su sacrificio permitiéndole seguir protegiendo a los suyos desde las estrellas. Así fue inmortalizado como el Ciervo Celeste, también conocido por algunos como Aries.</p></section>
+      <section class="entry-section"><h2>Relación con la naturaleza</h2><p id="entryNature">Little Garden está lleno de criaturas enormes y fuerzas que parecen imposibles de detener. Observar a los animales me enseñó que sobrevivir no depende solo del tamaño: importan el equilibrio, el momento y hacia dónde dirigir el impulso. En el cielo, las ramas de las astas de Kaoru se abren como si aún estuviera protegiendo a su manada.</p></section>
+      <section class="entry-section"><h2>Investigación cultural</h2><p id="entryCulture">No hay muchos habitantes en esta isla, más allá de los dinosaurios y la vegetación inmensa. Sin embargo, el relato de Kaoru ha quedado como una forma de explicar por qué el cielo conserva su figura. Para quienes escuchan el cuento, las astas representan resistencia, las patas representan firmeza y la estrella Evie representa la luz que guía a quien decide ponerse delante de los demás.</p></section>
+      <section class="entry-section"><h2>Fauna y aprendizaje animal</h2><p id="entryParallels">No pude evitar acordarme de los ciervos de Drum, aquellos que me dieron una paliza cuando quise medir mi cabeza con sus astas. Jamás reconoceré esa derrota frente a Vittoria. Yo confundí valentía con lanzarme de frente. Kaoru, en cambio, convirtió la embestida en un arte para defender a su gente. Pensando en ellos, podría desarrollar un estilo de combate a cabezazos que no se limite a golpear: serviría para mantener la guardia, desviar ataques y proteger a la tripulación. En Little Garden he empezado a llamarlo Arietazo.</p></section>
+      <section class="entry-section"><h2>Observaciones personales</h2><p id="entryObservations">Ahora entiendo por qué los ciervos de Drum me dieron tal paliza: no peleaban conmigo para medirse, sino para defender a los suyos. Durante los próximos días llevaré esta teoría a la práctica. Utilizaré mi cabeza no solo para golpear, sino también para defender a mis hermanos, a la Hermandad y a las estrellas que me tocaron en este cielo estrellado.</p></section>
       <div class="ornament" aria-hidden="true">✦</div><button class="constellation-button" id="showConstellation" type="button">Ver la constelación</button>
     </div></article>
 
@@ -152,8 +128,12 @@
       parallels: "No pude evitar acordarme de los ciervos de Drum, aquellos que me dieron una paliza cuando quise medir mi cabeza con sus astas. Jamás reconoceré esa derrota frente a Vittoria. Yo confundí valentía con lanzarme de frente. Kaoru, en cambio, convirtió la embestida en un arte para defender a su gente. Pensando en ellos, podría desarrollar un estilo de combate a cabezazos que no se limite a golpear: serviría para mantener la guardia, desviar ataques y proteger a la tripulación. En Little Garden he empezado a llamarlo Arietazo.",
       observations: "Ahora entiendo por qué los ciervos de Drum me dieron tal paliza: no peleaban conmigo para medirse, sino para defender a los suyos. Durante los próximos días llevaré esta teoría a la práctica. Utilizaré mi cabeza no solo para golpear, sino también para defender a mis hermanos, a la Hermandad y a las estrellas que me tocaron en este cielo estrellado."
     };
-    for (const [id, value] of Object.entries({ entryKicker: POST_NOTES.kicker, entryTitle: POST_NOTES.title, entrySubtitle: POST_NOTES.subtitle, entryIntroduction: POST_NOTES.introduction, entrySymbolism: POST_NOTES.symbolism, entryNature: POST_NOTES.nature, entryCulture: POST_NOTES.culture, entryParallels: POST_NOTES.parallels, entryObservations: POST_NOTES.observations })) document.getElementById(id).textContent = value;
-    document.getElementById("entryMeta").innerHTML = POST_NOTES.meta.map(value => `<span class="meta-tag">${value}</span>`).join("");
+    for (const [id, value] of Object.entries({ entryKicker: POST_NOTES.kicker, entryTitle: POST_NOTES.title, entrySubtitle: POST_NOTES.subtitle, entryIntroduction: POST_NOTES.introduction, entrySymbolism: POST_NOTES.symbolism, entryNature: POST_NOTES.nature, entryCulture: POST_NOTES.culture, entryParallels: POST_NOTES.parallels, entryObservations: POST_NOTES.observations })) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+    const metaElement = document.getElementById("entryMeta");
+    metaElement.innerHTML = POST_NOTES.meta.map(value => `<span class="meta-tag">${value}</span>`).join("");
     const page = document.getElementById("page"), showConstellationButton = document.getElementById("showConstellation"), constellationView = document.getElementById("constellationView");
     function closeConstellation() { page.classList.remove("constellation-mode"); constellationView.setAttribute("aria-hidden", "true"); showConstellationButton.focus(); }
     showConstellationButton.addEventListener("click", () => { page.classList.add("constellation-mode"); constellationView.setAttribute("aria-hidden", "false"); });
